@@ -79,12 +79,15 @@ The accepted scene took 71 minutes. Clip rendering took the rest: a median of 12
 
 ![Relight frames 0, 45, 90 and 135 from the fixed photograph camera](relight-frames.png)
 
-An image reviewer given only the photograph and these frames found that frame 0 matches the photograph's viewpoint; that the orbit moves about 25–35 degrees each way with no holes, missing backs, or floating or interpenetrating objects; and that in the relight clip the camera stays fixed while shading and cast shadows move with the light. It also found:
+Frame 0 matches the photograph's viewpoint. The logged camera swings 30 degrees each way, and the sampled frames show no holes, missing backs or floating objects. In the relight clip the logged camera position is constant while shading and cast shadows move.
 
-- The sheer curtains stay the same flat white in every relit frame: light baked into the material or emitted, which the relight pair did not surface to the critic.
-- Several objects are substituted rather than copied: quilted panels for lace sheers, red curtains for burnt orange, a small repeating rug tile for a Persian field and border, a slatted firebox.
-- The finish is more saturated and cleaner than the photograph.
+The sheer curtains look white in every relit frame, so they were measured: the mean linear luminance of one patch of them (180 × 250 px at +1650+420) runs 0.31, 0.43, 0.75 and 0.41 in relight frames 0, 45, 90 and 135, and 0.31 against 0.76 in the two relit review views. Their material has zero emission. They respond to the light.
 
-The passing critic's remaining corrections name the same kind of defects: regular textiles, simplified furniture and ornament, and a brighter finish than the photograph.
+What is still wrong:
 
-Against the earlier staged runs on this photograph, the reduced workflow reached an accepted, complete scene in 71 minutes, where the last staged rerun ran 28 h 31 min end to end to a 7/10 materials score ([report](../../examples/wilson-house/rerun-4/report.md)), and it now verifies new viewpoints and new light, which the staged workflow never checked. Two costs remain: clip rendering dominates the wall clock, and surfaces that glow under every light pass the relight check.
+- The rug's field is one small repeated motif where the photograph has a varied one, and the sheers show a square grid where the photograph has fine lace.
+- The drapes are red where the photograph's are burnt orange.
+- A strip of sheer hangs outside the right-hand drape, visible in orbit frame 180.
+- The passing critic also names simplified furniture and ornament, and a brighter, cleaner finish than the photograph.
+
+Against the earlier staged runs on this photograph, the reduced workflow reached an accepted, complete scene in 71 minutes, where the last staged rerun ran 28 h 31 min end to end to a 7/10 materials score ([report](../../examples/wilson-house/rerun-4/report.md)), and it now verifies new viewpoints and new light, which the staged workflow never checked. The two scores come from different critic prompts and are not on one scale. Clip rendering is the remaining cost: it dominates the wall clock.
