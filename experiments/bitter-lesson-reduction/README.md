@@ -61,4 +61,30 @@ One run of `pipeline.sh` on the public Wilson House photograph (`examples/wilson
 
 ## Result
 
-Pending the run.
+Workflow `44738be`, one run, 16 h 04 min from launch to the encoded clips.
+
+| Step | Time | Outcome |
+|---|---:|---|
+| Build 1 | 22 min | |
+| Review renders 1 (6 stills, 1280 px) | 9 min | |
+| Critic 1 | 29 s | 7/10 |
+| Build 2, from build 1 with its corrections | 17 min | |
+| Review renders 2 | 22 min | |
+| Critic 2 | 29 s | 8/10, passed |
+| Orbit and relight clips (420 frames, 1920 × 1520, 64 samples) | 14 h 53 min | |
+
+The accepted scene took 71 minutes. Clip rendering took the rest: a median of 125 s per frame on one shared RTX 2080 whose other work repeatedly paused it.
+
+![Photograph and orbit frames 0, 60 and 180](orbit-frames.png)
+
+![Relight frames 0, 45, 90 and 135 from the fixed photograph camera](relight-frames.png)
+
+An image reviewer given only the photograph and these frames found that frame 0 matches the photograph's viewpoint; that the orbit moves about 25–35 degrees each way with no holes, missing backs, or floating or interpenetrating objects; and that in the relight clip the camera stays fixed while shading and cast shadows move with the light. It also found:
+
+- The sheer curtains stay the same flat white in every relit frame: light baked into the material or emitted, which the relight pair did not surface to the critic.
+- Several objects are substituted rather than copied: quilted panels for lace sheers, red curtains for burnt orange, a small repeating rug tile for a Persian field and border, a slatted firebox.
+- The finish is more saturated and cleaner than the photograph.
+
+The passing critic's remaining corrections name the same kind of defects: regular textiles, simplified furniture and ornament, and a brighter finish than the photograph.
+
+Against the earlier staged runs on this photograph, the reduced workflow reached an accepted, complete scene in 71 minutes, where the last staged rerun ran 28 h 31 min end to end to a 7/10 materials score ([report](../../examples/wilson-house/rerun-4/report.md)), and it now verifies new viewpoints and new light, which the staged workflow never checked. Two costs remain: clip rendering dominates the wall clock, and surfaces that glow under every light pass the relight check.
