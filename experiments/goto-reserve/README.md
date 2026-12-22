@@ -1,6 +1,6 @@
 # Bounded blockout repair reserve
 
-Superseded: the driver now gives each stage its own GOTO allowance (see `docs/STAGES.md`), which subsumes this reserve. The record below describes the removed design.
+Superseded: the driver now gives each stage its own GOTO allowance (see [the stage reference at that time](https://github.com/bddap-bot/photo-to-scene/blob/ea6e2c315d4612f4ba3b0bd3de4af478fdfb2471/docs/STAGES.md)), which subsumes this reserve. The record below describes the removed design.
 
 ## Design and method
 

@@ -28,7 +28,7 @@ The reference is the Library of Congress photograph of the Woodrow Wilson House 
 
 ### Workflow and model
 
-The run passes through floorplan, blockout, identify, per-object detail in three footprint tiers with a composition review after each tier, integrate, materials, and a final render; [the stage reference](../../docs/STAGES.md) defines the contracts and gates. Every builder and critic call ran through Codex CLI 0.156.0 with `gpt-6-astra` at medium reasoning effort. Blender rendered on the CPU with Cycles.
+The run passes through floorplan, blockout, identify, per-object detail in three footprint tiers with a composition review after each tier, integrate, materials, and a final render; [the stage reference](https://github.com/bddap-bot/photo-to-scene/blob/ea6e2c315d4612f4ba3b0bd3de4af478fdfb2471/docs/STAGES.md) defines the contracts and gates. Every builder and critic call ran through Codex CLI 0.156.0 with `gpt-6-astra` at medium reasoning effort. Blender rendered on the CPU with Cycles.
 
 The run began in an empty work directory on `05b4bad57d40f982c0ca4209af511e90c8f2454c`. It continued on `ed4bc7e691ec081840040e3acc7918af97c712b5`, which added the footprint tiers, whole-photo detail context, identification review, and separate builder and critic GOTO allowances, and finished on `428a8fbd94d5dc66d01e975c063a160f22a8f9d1`, which bounds every model call. Contracts, attempt records, and assets carried across these revisions, so the example measures one continued run across workflow revisions rather than a fresh run of a single revision. Prompts, driver, contracts, and budgets were not tuned to the photograph.
 
