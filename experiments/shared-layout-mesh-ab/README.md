@@ -1,8 +1,7 @@
 # Shared-layout mesh comparison
 
-Status: design registered before execution; blocked on mesh checkpoint access.
+Status: [issue #25](https://github.com/bddap-bot/photo-to-scene/issues/25) closed without a run; the detail stage both arms use is gone.
 No A/B inference or scoring has run. No winning arm is named.
-Tracked by [issue #25](https://github.com/bddap-bot/photo-to-scene/issues/25).
 
 ## Question and fixed inputs
 
@@ -96,16 +95,11 @@ The prerequisite's mesh assessment reports that the default mesh checkpoint is
 access-gated; the alternative backend's encoder and background remover rejected
 anonymous downloads with approval required. No generated mesh is available from
 that evaluation, and an 8 GB offload mesh trial has not completed. This is an access
-block, not proof of a license prohibition or a GPU impossibility. Resume only with
-authorized checkpoint access and a verified local builder/critic configuration.
+block, not proof of a license prohibition or a GPU impossibility.
 
 | Required A/B evidence | Arm A | Arm B |
 |---|---|---|
-| Shared meshes and placement consumed | Pending | Pending |
 | Spatial-contract result | Not measured | Not measured |
 | Detail critic | Not measured | Not measured |
 | Per-object wall time / peak GPU memory | Not measured | Not measured |
 | Photo-camera render | Not produced | Not produced |
-
-This table records the blocked state, not experimental results. The run, result
-appendix and side-by-side image remain outstanding.

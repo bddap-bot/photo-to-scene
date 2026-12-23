@@ -6,7 +6,7 @@ Photo to Scene turns one photograph into a Blender scene that holds up from view
 
 Requirements:
 
-- Bash 4 or newer, GNU coreutils, and `jq`
+- Bash 4.4 or newer, GNU coreutils, and `jq`
 - Nix with `nix-shell` enabled; the driver uses it for Blender and FFmpeg
 - an installed and authenticated Codex CLI, configured for the model you want to run
 
@@ -35,7 +35,7 @@ photo → build scene.blend → driver renders review views → fresh critic →
 ```
 
 1. **Build.** One fresh Codex session gets the photograph and [the builder prompt](prompts/builder.md). The prompt states the goal, what the review will render, and the one fact the driver checks: `scene.blend` renders from a perspective scene camera at the photograph's viewpoint. Method is left to the model. It can preview the exact review views while it works.
-2. **Review renders.** The driver packs the saved scene's images into a copy, and [`tools/views.py`](tools/views.py) renders, from the scene camera at its current frame: the photograph's view under the builder's lighting; three off-axis views, swung ±30 degrees around a point on the view axis at 0.7 of the median depth of the view and raised, each stopped short of any geometry between it and the original camera; and two relit views in which the builder's light objects are hidden, the world is dimmed, and a single driver light comes from the left, then the right. Light painted into surface colour stays fixed between the two relit views.
+2. **Review renders.** The driver packs the saved scene's images into a copy, and [`tools/views.py`](tools/views.py) renders, from the scene camera at its current frame: the photograph's view under the builder's lighting; three off-axis views, swung 30 degrees left, 30 degrees right, and 15 degrees right and raised, around a point on the view axis at 0.7 of the median depth of the view, each stopped short of any geometry between it and the original camera; and two relit views in which the builder's light objects are hidden, the world is dimmed, and a single driver light comes from the left, then the right. Light painted into surface colour stays fixed between the two relit views.
 3. **Critique.** A fresh Codex session sees the photograph and the six renders and scores the scene 0 to 10 as an asset: reads as the photographed place, holds up off-axis, responds to light ([the critic prompt](prompts/critic.md), [verdict schema](verdict.schema.json)). A score of 8 passes. Below it, the next attempt starts from the best scene so far with that scene's corrections. A scene the driver cannot render, or a build that saves no new scene, scores 0 with the reason as its correction and is never chosen as best.
 4. **Clips.** The best scene is rendered at 1920 pixels on its long side: a 240-frame orbit and a 180-frame relight, encoded at 30 frames per second.
 

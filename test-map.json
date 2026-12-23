@@ -7,7 +7,7 @@
     "nix-shell -p python3 --run 'python3 tools/prompt-policy.py prompts'",
     "find . -type f -name '*.json' -not -path './.git/*' -exec jq empty {} +"
   ],
-  "about": "Touched paths map to lightweight syntax checks. First matching rule wins and every tracked path must resolve.",
+  "about": "First matching rule wins and every tracked path must resolve.",
   "rules": [
     {
       "paths": [
